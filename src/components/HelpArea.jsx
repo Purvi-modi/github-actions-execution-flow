@@ -20,6 +20,7 @@ const HELP_ITEMS = [
 ];
 
 function HelpArea() {
+  // test dep installation
   return (
     <section data-testid="help-area" id="help-area">
       {HELP_ITEMS.map((item) => (
