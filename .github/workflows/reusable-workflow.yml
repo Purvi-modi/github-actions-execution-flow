@@ -6,9 +6,15 @@ on:
         description: 'Name of the artifact to download'
         required: true
         type: string
+    outputs:
+      result:
+        description: 'Result of the deployment'
+        value: ${{ steps.deploy.outputs.outcome }}
 jobs:
   deploy:
     runs-on: ubuntu-latest
+    outputs:
+      outcome: ${{ steps.set-output.outputs.step-result }}
     steps:
       - name: Get build artifacts
         uses: actions/download-artifact@v4
@@ -18,3 +24,7 @@ jobs:
         run: ls
       - name: Deploy
         run: echo "Deploying..."
+      - name: output Information
+        run: echo "Deployment completed successfully"
+      - name: Set output
+        run: echo "step-result=success" >> $GITHUB_OUTPUT
