@@ -9,7 +9,7 @@ on:
     outputs:
       result:
         description: 'Result of the deployment'
-        value: ${{ steps.deploy.outputs.outcome }}
+        value: ${{ jobs.deploy.outputs.outcome }}
 jobs:
   deploy:
     runs-on: ubuntu-latest
@@ -27,4 +27,5 @@ jobs:
       - name: output Information
         run: echo "Deployment completed successfully"
       - name: Set output
+        id: set-output
         run: echo "step-result=success" >> $GITHUB_OUTPUT
